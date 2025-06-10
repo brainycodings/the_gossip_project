@@ -1,0 +1,18 @@
+
+<div class="card">
+  <div class="card-header">
+    <h1> <%=@gossip.title%></h1>
+  </div>
+  <div class="card-body">
+    <figure>
+      <blockquote class="blockquote">
+        <p><%= @gossip.content %></p>
+      </blockquote>
+      <figcaption class="blockquote-footer">
+        gossip de <%= link_to @gossip.user.first_name, user_path(@gossip.user) %></cite>
+        le <%=@gossip.created_at%>
+
+      </figcaption>
+    </figure>
+  </div>
+</div>

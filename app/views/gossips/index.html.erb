@@ -1,0 +1,18 @@
+<h2>Bienvenue sur The Gossip Project !</h2>
+<div class="row">
+  <% @gossips.each do |gossip| %>
+      <div class="card text-center">
+    <div class="card-header">
+      Par <%= gossip.user.first_name %>
+    </div>
+    <div class="card-body">
+      <h5 class="card-title"><%= gossip.title %></h5>
+      <%= link_to "Voir ce potin", gossip_path(gossip), class: "btn btn-primary" %>
+    </div>
+    <div class="card-footer text-body-secondary">
+      <%=gossip.created_at%>
+    </div>
+  </div>
+    
+  <% end %>
+</div>
