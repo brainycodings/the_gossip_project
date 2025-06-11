@@ -1,2 +1,23 @@
-<h1>Gossips#new</h1>
-<p>Find me in app/views/gossips/new.html.erb</p>
+<%= form_with model: @gossip, local: true do |form| %>
+    <div>
+        <%= form.label :titre %>
+        <%= form.text_field :title %>
+    </div>
+    <div>
+        <%= form.label :contenu %>
+        <%= form.text_field :content %>
+    </div>
+    <div>
+        <%= form.submit "Créer un gossip" %>
+    </div>
+        
+        <% if @gossip.errors.any? %>
+  <p>Nous n'avons pas réussi à créer le potin pour la (ou les) raison(s) suivante(s) :</p>
+  <ul>
+    <% @gossip.errors.full_messages.each do |message| %>
+      <li><%= message %></li>
+    <% end %>
+  </ul>
+<% end %>
+
+<% end %>

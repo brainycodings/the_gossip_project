@@ -1,4 +1,11 @@
 Rails.application.routes.draw do
+  get "comments/index"
+  get "comments/show"
+  get "comments/new"
+  get "comments/create"
+  get "comments/edit"
+  get "comments/update"
+  get "comments/destroy"
   get "users/show"
   get "static_pages/home"
   get "static_pages/team"
@@ -20,8 +27,16 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   # root "posts#index"
   root 'gossips#index'
-  get '/gossips/:id', to: 'gossips#show', as: 'gossip'
-  get 'users/:id', to: 'users#show', as: 'user'
+  # get '/gossips/:id', to: 'gossips#show', as: 'gossip'
+  # get 'users/:id', to: 'users#show', as: 'user'
+  
+  
+  resources :gossips do
+      resources :comments
+  end
+  resources :users, only: [:show]
+  resources :cities, only: [:index, :show]
+
 
 # config/routes.rb
 get '/contact', to: 'static_pages#contact'

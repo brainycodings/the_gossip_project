@@ -1,0 +1,20 @@
+<h1> Modifier le potin <h1>
+
+<%= form_with model: @gossip do |form| %>
+  <div>
+    <%= form.label :titre %>
+    <%= form.text_field :title %>
+  </div>
+  <div>
+    <%= form.label :contenu %>
+    <%= form.text_field :content %>
+  </div>
+  <div>
+    <%= form.submit "Modifier le gossip" %>
+  </div>
+  
+<% end %>
+
+<%= form_with url: gossip_path(@gossip), method: :delete, local: true do %>
+  <%= submit_tag "Supprimer le potin", data: { confirm: "Êtes-vous sûr.e ?" }, class: "btn btn-danger" %>
+<% end %>

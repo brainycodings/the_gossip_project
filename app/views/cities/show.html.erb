@@ -1,0 +1,15 @@
+<h2>Potins de <%= @city.name %></h2>
+
+<% if @gossips.any? %>
+  <% @gossips.each do |gossip| %>
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5 class="card-title"><%= gossip.title %></h5>
+        <p class="card-text"><%= gossip.content %></p>
+        <p class="card-text"><small>Par <%= gossip.user.first_name %></small></p>
+      </div>
+    </div>
+  <% end %>
+<% else %>
+  <p>Aucun potin trouvé</p>
+<% end %>

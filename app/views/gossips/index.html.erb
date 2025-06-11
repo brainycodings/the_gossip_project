@@ -7,10 +7,11 @@
     </div>
     <div class="card-body">
       <h5 class="card-title"><%= gossip.title %></h5>
-      <%= link_to "Voir ce potin", gossip_path(gossip), class: "btn btn-primary" %>
+      <%= link_to "Voir ce potin", gossip_path(gossip), class: "btn btn-primary" %> <br>
+      <%= gossip.comments.count%> commentaire(s)
     </div>
     <div class="card-footer text-body-secondary">
-      <%=gossip.created_at%>
+      <p>Publié le : <%=gossip.created_at.strftime("%d/%m/%Y à %H:%M") %></p>
     </div>
   </div>
     
