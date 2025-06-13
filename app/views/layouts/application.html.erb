@@ -31,29 +31,33 @@
 
   <body>
 
+  <% unless current_page?(root_path) %>
   <nav class="navbar navbar-expand-lg navbar-light bg-light">
-  <%if logged_in?%>
-      <%=link_to "The Gossip Project", home_path, class:"navbar-brand" %>
-  <% else%>
-      <%=link_to "The Gossip Project", gossips_path, class:"navbar-brand" %>
-  <%end%>
+    <% if logged_in? %>
+      <%= link_to "The Gossip Project", home_path, class: "navbar-brand" %>
+    <% else %>
+      <%= link_to "The Gossip Project", gossips_path, class: "navbar-brand" %>
+    <% end %>
 
-  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
-    <span class="navbar-toggler-icon"></span>
-  </button>
-  <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-    <div class="navbar-nav">
-      <%=link_to "Contact", contact_path, class:"nav-item nav-link"%>
-      <%=link_to "Team", team_path, class:"nav-item nav-link"%>
-      <%if logged_in?%>
-      <%= button_to "Se déconnecter", logout_path, method: :delete, class: "btn btn-link", form: { style: "display:inline" } %>
-      <% else%>
-      <%= link_to "Se connecter", login_path, class: "btn btn-link" %>
-      <%= link_to "S'inscrire", signup_path, class: "btn btn-link"%>
-      <%end%>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav">
+        <%= link_to "Contact", contact_path, class: "nav-item nav-link" %>
+        <%= link_to "Team", team_path, class: "nav-item nav-link" %>
+        <% if logged_in? %>
+          <%= button_to "Se déconnecter", logout_path, method: :delete, class: "btn btn-link", form: { style: "display:inline" } %>
+        <% else %>
+          <%= link_to "Se connecter", login_path, class: "btn btn-link" %>
+          <%= link_to "S'inscrire", signup_path, class: "btn btn-link" %>
+        <% end %>
+      </div>
     </div>
-  </div>
   </nav>
+<% end %>
+
 
   <!--Alertes succès/echec création de potin-->
   <% flash.each do |type, message| %>
