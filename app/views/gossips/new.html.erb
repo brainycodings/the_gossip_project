@@ -1,18 +1,21 @@
+<div class="container mt-5">
+
+  <h2 class="mb-4">Créer un nouveau gossip </h2>
+
 <%= form_with model: @gossip, local: true do |form| %>
-    <div>
+    <div class="mb-3">
         <%= form.label :titre %>
-        <%= form.text_field :title %>
+        <%= form.text_field :title, class: "form-control", placeholder: "Titre du potin" %>
     </div>
-    <div>
+    <div class="mb-3">
         <%= form.label :contenu %>
-        <%= form.text_field :content %>
+        <%= form.text_area :content, class: "form-control", placeholder: "Balance ton gossip...", rows: 4 %>
     </div>
     <div>
-        <%= form.submit "Créer un gossip" %>
+        <%= form.submit "Créer un gossip", class: "btn btn-primary" %>
     </div>
         
         <% if @gossip.errors.any? %>
-  <p>Nous n'avons pas réussi à créer le potin pour la (ou les) raison(s) suivante(s) :</p>
   <ul>
     <% @gossip.errors.full_messages.each do |message| %>
       <li><%= message %></li>
@@ -21,3 +24,4 @@
 <% end %>
 
 <% end %>
+</div>

@@ -1,20 +1,35 @@
-<h1> Modifier le potin <h1>
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+          <h2 class="card-title text-center mb-4">✍️ Modifier le potin</h2>
 
-<%= form_with model: @gossip do |form| %>
-  <div>
-    <%= form.label :titre %>
-    <%= form.text_field :title %>
-  </div>
-  <div>
-    <%= form.label :contenu %>
-    <%= form.text_field :content %>
-  </div>
-  <div>
-    <%= form.submit "Modifier le gossip" %>
-  </div>
-  
-<% end %>
+          <%= form_with model: @gossip, local: true do |form| %>
+            <div class="form-floating mb-3">
+              <%= form.text_field :title, class: "form-control", placeholder: "Titre du potin" %>
+              <%= form.label :title, "Titre" %>
+            </div>
 
-<%= form_with url: gossip_path(@gossip), method: :delete, local: true do %>
-  <%= submit_tag "Supprimer le potin", data: { confirm: "Êtes-vous sûr.e ?" }, class: "btn btn-danger" %>
-<% end %>
+            <div class="form-floating mb-4">
+              <%= form.text_field :content, class: "form-control", placeholder: "Contenu du potin" %>
+              <%= form.label :content, "Contenu" %>
+            </div>
+
+            <div class="d-grid gap-2">
+              <%= form.submit "💾 Enregistrer", class: "btn btn-success rounded-pill" %>
+            </div>
+          <% end %>
+
+          <hr class="my-4">
+
+          <%= form_with url: gossip_path(@gossip), method: :delete, local: true do %>
+            <div class="d-grid">
+              <%= submit_tag "🗑️ Supprimer le potin", class: "btn btn-outline-danger rounded-pill", data: { confirm: "Êtes-vous sûr.e ?" } %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

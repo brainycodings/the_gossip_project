@@ -1,38 +1,58 @@
+<div class="container mt-5">
 
+  <!-- Gossip Card -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
 
-<div class="card">
-  <div class="card-header">
-    <h1> <%=@gossip.title%></h1>
+      <h1 class="card-title"><%= @gossip.title %></h1>
+
+      <div class="d-flex align-items-center mb-3">
+        <%= image_tag "gossip_login.png", class: "rounded-circle me-2", width: 40, height: 40, alt: "Avatar" %>
+        <div>
+          <small class="text-muted">
+            <%= link_to @gossip.user.first_name, user_path(@gossip.user), class: "fw-bold text-decoration-none" %>
+            · il y a <%= time_ago_in_words(@gossip.created_at) %> · 📍 <%= @gossip.user.city.name %>
+          </small>
+        </div>
+      </div>
+
+      <p class="card-text fs-5"><%= @gossip.content %></p>
+    </div>
+
+    <% if @gossip.user == current_user %>
+      <div class="card-footer text-end">
+        <%= link_to "✏️ Modifier ce gossip", edit_gossip_path(@gossip), class: "btn btn-sm btn-outline-primary" %>
+      </div>
+    <% end %>
   </div>
-  <div class="card-body">
-    <figure>
-      <blockquote class="blockquote">
-        <p><%= @gossip.content %></p>
-      </blockquote>
-      <figcaption class="blockquote-footer">
-        gossip de <%= link_to @gossip.user.first_name, user_path(@gossip.user) %></cite>
-         il y a <%= time_ago_in_words(@gossip.created_at) %> 
-       à <%=@gossip.user.city.name%>
-      </figcaption>
-    </figure>
+
+  <!-- Commentaires -->
+  <h3 class="mb-3"><%= pluralize(@gossip.comments.count, "Commentaire") %></h3>
+
+  <% @gossip.comments.each do |comment| %>
+    <div class="d-flex mb-3 align-items-start">
+      <%= image_tag "gossip_login.png", class: "rounded-circle me-3", width: 40, height: 40, alt: "Avatar" %>
+      <div class="bg-light rounded p-3 w-100">
+        <p class="mb-1">
+          <strong><%= comment.user.first_name %></strong> :
+          <%= comment.content %>
+        </p>
+        <% if comment.user == current_user || comment.gossip.user == current_user %>
+          <%= link_to "Modifier", edit_gossip_comment_path(comment.gossip, comment), class: "btn btn-sm btn-outline-secondary mt-1" %>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+
+  <!-- Ajouter un commentaire -->
+  <div class="mt-5">
+    <h4 class="mb-3"> Ajouter un commentaire</h4>
+    <%= form_with(model: [@gossip, Comment.new], local: true) do |form| %>
+      <div class="mb-3">
+        <%= form.label :content, "Ton commentaire", class: "form-label" %>
+        <%= form.text_area :content, class: "form-control", rows: 3, placeholder: "Exprime-toi ici..." %>
+      </div>
+      <%= form.submit "Envoyer", class: "btn btn-primary" %>
+    <% end %>
   </div>
 </div>
-
-<%= link_to "Modifier ou supprimer le gossip", edit_gossip_path(@gossip)%>
-
-<h3><%= @gossip.comments.count%> Commentaires</h3>
-
-<% @gossip.comments.each do |comment| %>
-  <p><strong><%= comment.user.first_name %> :</strong> <%= comment.content %></p>
-  <%= link_to "Modifier le commentaire", edit_gossip_comment_path(comment.gossip, comment)%>
-
-<% end %>
-
-<h4>Ajouter un commentaire</h4>
-<%= form_with(model: [@gossip, Comment.new], local: true) do |form| %>
-  <div>
-    <%= form.label :content, "Ton commentaire" %><br>
-    <%= form.text_area :content %>
-  </div>
-  <%= form.submit "Envoyer" %>
-<% end %>

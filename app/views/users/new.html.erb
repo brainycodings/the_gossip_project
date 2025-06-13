@@ -1,0 +1,70 @@
+<div class="container mt-5">
+  <div class="row justify-content-center align-items-center">
+    <!-- Formulaire -->
+    <div class="col-md-6">
+      <h1 class="mb-4 fw-bold">Créer un compte</h1>
+
+      <%= form_with model: @user, local: true do |form| %>
+        <% if @user.errors.any? %>
+          <div class="alert alert-danger">
+            <h4><%= pluralize(@user.errors.count, "erreur") %> :</h4>
+            <ul>
+              <% @user.errors.full_messages.each do |msg| %>
+                <li><%= msg %></li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+
+        <div class="mb-3">
+          <%= form.label :first_name, "Prénom" %>
+          <%= form.text_field :first_name, class: "form-control" %>
+        </div>
+
+        <div class="mb-3">
+          <%= form.label :last_name, "Nom" %>
+          <%= form.text_field :last_name, class: "form-control" %>
+        </div>
+
+        <div class="mb-3">
+          <%= form.label :email %>
+          <%= form.email_field :email, class: "form-control" %>
+        </div>
+
+        <div class="mb-3">
+          <%= form.label :password %>
+          <%= form.password_field :password, class: "form-control" %>
+        </div>
+
+        <div class="mb-3">
+          <%= form.label :password_confirmation, "Confirmation du mot de passe" %>
+          <%= form.password_field :password_confirmation, class: "form-control" %>
+        </div>
+
+        <div class="mb-3">
+          <%= form.label :description, "Description" %>
+          <%= form.text_area :description, class: "form-control" %>
+        </div>
+
+        <div class="mb-3">
+          <%= form.label :age, "Âge" %>
+          <%= form.number_field :age, class: "form-control" %>
+        </div>
+
+        <div class="mb-3">
+          <%= form.label :city_name, "Ville" %>
+          <%= form.text_field :city_name, class: "form-control" %>
+        </div>
+
+        <div class="d-grid gap-2">
+          <%= form.submit "Créer mon compte", class: "btn btn-primary" %>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Image -->
+    <div class="col-md-6 text-center">
+      <%= image_tag "gossip_login.png", class: "img-fluid rounded shadow-lg", alt: "Création de compte potins" %>
+    </div>
+  </div>
+</div>

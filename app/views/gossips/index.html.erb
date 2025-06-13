@@ -1,3 +1,74 @@
+<div class="container mt-5">
+
+  <!-- SECTION HERO VISUELLE -->
+  <div class="row align-items-center mb-5">
+    <div class="col-md-6">
+      <h1 class="display-4">Bienvenue sur <strong>The Gossip Project</strong></h1>
+      <p class="lead">
+        Ici, les secrets ne restent pas cachés longtemps. Découvre les derniers potins postés par nos utilisateurs.
+      </p>
+
+      <% if current_user %>
+        <p class="h5 mt-4">👋 Bonjour <%= current_user.first_name %> !</p>
+        <%= link_to "Mon espace perso", home_path, class: "btn btn-primary mt-3" %>
+      <% else %>
+        <%= link_to "Se connecter", login_path, class: "btn btn-outline-primary mt-3 me-2" %>
+        <%= link_to "Créer un compte", signup_path, class: "btn btn-primary mt-3" %>
+      <% end %>
+    </div>
+
+    <div class="col-md-6 text-center">
+      <%= image_tag "ChatGPT Image 12 juin 2025, 13_12_15.png", class: "img-fluid rounded shadow-lg", alt: "Deux personnes chuchotent un secret" %>
+    </div>
+  </div>
+
+
+ <!-- SECTION VILLES -->
+  <h2 class="mb-3">📍 Potins par ville</h2>
+  <div class="mb-5">
+    <% @cities.each do |city| %>
+      <% total = city.users.map(&:gossips).flatten.size %>
+      <% next if total.zero? %>
+      <%= link_to "#{city.name} (#{total})", city_path(city),
+                  class: "btn btn-outline-secondary rounded-pill m-1" %>
+    <% end %>
+  </div>
+
+</div>
+
+<!-- SECTION POTINS -->
+  <hr class="my-5">
+  <h2 class="mb-4">📰 Les derniers potins</h2>
+
+  <div class="row row-cols-1 row-cols-md-2 g-4 mb-5">
+    <% @gossips.each do |gossip| %>
+      <div class="col">
+        <div class="card shadow-sm h-100">
+          <div class="card-body">
+            <h5 class="card-title">
+              <%= link_to gossip.title, gossip_path(gossip), class: "text-decoration-none" %>
+            </h5>
+            <p class="card-text"><%= truncate(gossip.content, length: 120) %></p>
+            <p class="text-muted small mb-0">
+              Par <%= link_to gossip.user.first_name, user_path(gossip.user), class: "text-secondary" %>,
+              le <%= l(gossip.created_at, format: "%d/%m/%Y à %H:%M") %>
+            </p>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  
+
+
+
+
+
+
+
+
+<!--
 <h2>Bienvenue sur The Gossip Project !</h2>
 <div class="row">
   <% @gossips.each do |gossip| %>
@@ -17,3 +88,13 @@
     
   <% end %>
 </div>
+
+<h2>Les potins par ville:</h2>
+<% @cities.each do |city| %>
+  <div class="card">
+    <strong><%= city.name %></strong> — <%= city.gossips.count %>
+    <%= link_to "Voir les potins de la ville", city_path(city), class: "btn btn-primary" %> <br>
+
+  </div>
+<% end %>
+>

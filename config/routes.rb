@@ -1,4 +1,8 @@
 Rails.application.routes.draw do
+  get "home/index"
+  get "sessions/new"
+  get "sessions/create"
+  get "sessions/destroy"
   get "comments/index"
   get "comments/show"
   get "comments/new"
@@ -34,14 +38,17 @@ Rails.application.routes.draw do
   resources :gossips do
       resources :comments
   end
-  resources :users, only: [:show]
+  resources :users, only: [:create, :show]
   resources :cities, only: [:index, :show]
 
-
 # config/routes.rb
-get '/contact', to: 'static_pages#contact'
-get '/team', to: 'static_pages#team'
-get '/home/:first_name', to: 'static_pages#home'
+  get '/contact', to: 'static_pages#contact', as: "contact"
+  get '/team', to: 'static_pages#team'
+  get '/home/', to: 'home#index', as: "home"
 
+  get    '/login',  to: 'sessions#new'
+  post   '/login',  to: 'sessions#create'
+  delete '/logout', to: 'sessions#destroy', as:"logout"
+  get '/signup', to: 'users#new'
 
 end

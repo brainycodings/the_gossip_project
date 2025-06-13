@@ -1,6 +1,9 @@
 class GossipsController < ApplicationController
+  before_action :authenticate_user, except: [:index]
+  
   def index
     @gossips = Gossip.all
+    @cities = City.all
   end
 
   def show
@@ -13,7 +16,7 @@ class GossipsController < ApplicationController
 
   def create
     @gossip = Gossip.new(gossip_params)
-    @gossip.user = User.last 
+    @gossip.user = current_user 
     if @gossip.save
       flash[:notice] = "Potin crée avec succès"
       redirect_to @gossip 
@@ -29,19 +32,22 @@ class GossipsController < ApplicationController
 
   def edit
     @gossip = Gossip.find(params[:id])
+      redirect_to gossip_path(@gossip), alert: "Vous n'avez pas le droit de modifier ce potin." unless @gossip.user == current_user
   end
 
   def update
     @gossip = Gossip.find(params[:id])
-    if @gossip.update(gossip_params)
-      redirect_to @gossip
-    else
-      render :edit, status: :unprocessable_entity
-    end
+        if @gossip.update(gossip_params)
+          redirect_to @gossip
+        else
+          render :edit, status: :unprocessable_entity
+        end
+      
   end
 
   def destroy
     @gossip = Gossip.find(params[:id])
+    redirect_to gossip_path(@gossip), alert: "Vous n'avez pas le droit de modifier ce potin." unless @gossip.user == current_user
     @gossip.destroy
     flash[:notice] = "Potin supprimé avec succès."
     redirect_to gossips_path

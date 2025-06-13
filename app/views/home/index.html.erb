@@ -1,0 +1,115 @@
+<div class="container mt-5">
+
+  <!-- SECTION BIENVENUE -->
+  <div class="mb-5">
+    <h1 class="fw-bold"> Bonjour <%= @user.first_name %> ! Ravi de vous revoir</h1>
+    <h4 class="text-muted">
+      Vous avez créé <strong><%= current_user.gossips.count %></strong> potin(s) et laissé <strong><%= current_user.comments.count %></strong> commentaire(s)
+    </h4>
+
+    <%= link_to "➕ Créer un potin", new_gossip_path, class: "btn btn-success mt-3" %>
+
+    <% if @user_is_top_contributor %>
+      <div class="alert alert-success mt-4">
+        🎉 Félicitations ! Tu fais partie des <strong>5 meilleurs contributeurs</strong> de potins !
+      </div>
+    <% end %>
+  </div>
+
+  <!-- MES POTINS -->
+  <div class="mb-5">
+    <h2 class="mb-3">📌 Vos derniers potins</h2>
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+      <% current_user.gossips.each do |gossip| %>
+        <div class="col">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title"><%= link_to gossip.title, gossip_path(gossip), class: "text-decoration-none" %></h5>
+              <p class="card-text"><%= gossip.content %></p>
+            </div>
+            <div class="card-footer text-muted small">
+              🕒 Publié le <%= gossip.created_at.strftime("%d/%m/%Y à %H:%M") %> —
+              💬 <%= gossip.comments.count %> commentaire(s)
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+<!-- POTINS PAR VILLE -->
+  <h2 class="mb-4">📍 Potins par ville</h2>
+
+<div class="d-flex flex-wrap gap-2">
+  <% @cities.each do |city| %>
+    <% count = city.gossips.count %>
+    <% next if count.zero? %>
+    
+    <%= link_to "#{city.name} (#{count})", city_path(city),
+                class: "btn btn-outline-secondary rounded-pill px-4 py-2 shadow-sm" %>
+  <% end %>
+</div>
+
+  <!-- TOUS LES POTINS -->
+  <div class="mb-5">
+    <h2 class="mb-3"> Les derniers potins :</h2>
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+      <% @gossips.each do |gossip| %>
+        <div class="col">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title"><%= link_to gossip.title, gossip_path(gossip), class: "text-decoration-none" %></h5>
+              <p class="card-text"><%= gossip.content %></p>
+            </div>
+            <div class="card-footer text-muted small">
+              🧑‍💼 <%= link_to gossip.user.first_name, user_path(gossip.user) %> —
+              🕒 <%= gossip.created_at.strftime("%d/%m/%Y à %H:%M") %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  
+
+</div>
+
+
+
+<!--
+<h1>Bonjour <%= @user.first_name %> ! Ravi de te revoir</h1>
+<h2>Vous avez crée <%= current_user.gossips.count%> gossip(s) et laissé <%=current_user.comments.count%> commentaire(s) <h2>
+
+<%= link_to "Créer un potin", new_gossip_path%>
+<% if @user_is_top_contributor %>
+  <div class="alert alert-success">
+    🎉 Félicitations ! Tu fais partie des <strong>5 meilleurs contributeurs</strong> de potins !
+  </div>
+<% end %>
+
+<p>Vos derniers gossips <p>
+<% current_user.gossips. each do |gossip|%>
+    <div class="card">
+        <%= link_to gossip.title, gossip_path(gossip)%> — <%= gossip.content %> publié le <%= gossip.created_at.strftime("%d/%m/%Y à %H:%M")%> <br>
+         <%=gossip.comments.count%> commentaire(s)
+    </div>
+
+  <%end%>
+  
+<h2>Les derniers potins :</h2>
+<% @gossips.each do |gossip| %>
+  <div class="card">
+    <%= link_to gossip.title, gossip_path(gossip)%> — <%= gossip.content %> by <%= gossip.user.first_name%> le <%= gossip.created_at.strftime("%d/%m/%Y à %H:%M")%>
+  </div>
+<% end %>
+
+<h2>Les potins par ville:</h2>
+<% @cities.each do |city| %>
+  <div class="card">
+    <strong><%= city.name %></strong> — <%= city.gossips.count %>
+    <%= link_to "Voir les potins de la ville", city_path(city), class: "btn btn-primary" %> <br>
+
+  </div>
+<% end %>
+>

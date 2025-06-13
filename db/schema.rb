@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_06_11_071132) do
+ActiveRecord::Schema[8.0].define(version: 2025_06_12_212315) do
   create_table "cities", force: :cascade do |t|
     t.string "name"
     t.string "zip_code"
@@ -46,6 +46,15 @@ ActiveRecord::Schema[8.0].define(version: 2025_06_11_071132) do
     t.index ["user_id"], name: "index_gossips_on_user_id"
   end
 
+  create_table "likes", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "gossip_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["gossip_id"], name: "index_likes_on_gossip_id"
+    t.index ["user_id"], name: "index_likes_on_user_id"
+  end
+
   create_table "tags", force: :cascade do |t|
     t.string "title"
     t.datetime "created_at", null: false
@@ -61,6 +70,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_06_11_071132) do
     t.integer "city_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "password_digest"
     t.index ["city_id"], name: "index_users_on_city_id"
   end
 
@@ -69,5 +79,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_06_11_071132) do
   add_foreign_key "gossip_tags", "gossips"
   add_foreign_key "gossip_tags", "tags"
   add_foreign_key "gossips", "users"
+  add_foreign_key "likes", "gossips"
+  add_foreign_key "likes", "users"
   add_foreign_key "users", "cities"
 end

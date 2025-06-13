@@ -1,16 +1,22 @@
-<h1> Modifier le commentaire <h1>
+<div class="container mt-5">
+  <h1 class="mb-4">✏️ Modifier le commentaire</h1>
 
-<%= form_with model: [@gossip, @comment], local:true do |form| %>
-  <div>
-    <%= form.label :content %>
-    <%= form.text_field :content %>
-  </div>
-  <div>
-    <%= form.submit "Modifier le commentaire" %>
-  </div>
-  
-<% end %>
+  <!-- Formulaire d'édition -->
+  <%= form_with model: [@gossip, @comment], local: true do |form| %>
+    <div class="mb-3">
+      <%= form.label :content, "Contenu", class: "form-label" %>
+      <%= form.text_field :content, class: "form-control", placeholder: "Modifie ton commentaire ici..." %>
+    </div>
 
-<%= form_with url: gossip_comment_path(@gossip,@comment), method: :delete, local: true do %>
-  <%= submit_tag "Supprimer le commentaire", data: { confirm: "Êtes-vous sûr.e ?" }, class: "btn btn-danger" %>
-<% end %>
+    <div class="d-flex gap-2">
+      <%= form.submit "Mettre à jour", class: "btn btn-primary" %>
+    </div>
+  <% end %>
+
+  <hr class="my-4">
+
+  <!-- Formulaire de suppression -->
+  <%= form_with url: gossip_comment_path(@gossip, @comment), method: :delete, local: true do %>
+    <%= submit_tag "🗑️ Supprimer le commentaire", data: { confirm: "Êtes-vous sûr.e de vouloir supprimer ce commentaire ?" }, class: "btn btn-outline-danger" %>
+  <% end %>
+</div>

@@ -1,5 +1,32 @@
-<h2><%= @user.first_name %> <%= @user.last_name %></h2>
-<p> <%= @user.age%> ans </p>
-<p>Email : <%= @user.email %></p>
-<p>Ville : <%= @user.city.name if @user.city %></p>
-<p> Description : <%= @user.description%> </p>
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+          <h2 class="card-title text-center mb-4">
+            👤 <%= @user.first_name %> <%= @user.last_name %>
+          </h2>
+
+          <ul class="list-group list-group-flush mb-3">
+            <li class="list-group-item">
+              Âge : <strong><%= @user.age %> ans</strong>
+            </li>
+            <li class="list-group-item">
+              Email : <strong><%= @user.email %></strong>
+            </li>
+            <li class="list-group-item">
+              Ville : <strong><%= @user.city&.name || "Non précisée" %></strong>
+            </li>
+          </ul>
+
+          <h5 class="mt-4">📝 Description :</h5>
+          <p class="fst-italic text-muted"><%= @user.description %></p>
+
+          <div class="text-center mt-4">
+            <%= link_to "Retour aux potins", gossips_path, class: "btn btn-outline-primary rounded-pill" %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

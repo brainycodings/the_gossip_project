@@ -1,4 +1,6 @@
 class CommentsController < ApplicationController
+    before_action :authenticate_user, except: [:index]
+  
   def index
     @comments = @gossip.comments
   end
@@ -13,7 +15,7 @@ class CommentsController < ApplicationController
   def create
     @gossip = Gossip.find(params[:gossip_id])
     @comment = @gossip.comments.new(comment_params)
-    @comment.user = User.first
+    @comment.user = current_user
 
     if @comment.save
       flash[:success] = "Commentaire ajouté !"
@@ -26,7 +28,7 @@ class CommentsController < ApplicationController
 
   def edit
     @gossip = Gossip.find(params[:gossip_id])
-    @comment = Comment.find(params[:id])
+    @comment = Comment.find(params[:id])      
   end
 
   def update
